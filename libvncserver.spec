@@ -7,12 +7,17 @@ Summary:	LibVNCServer - a for easy implementation of VNC/RDP server
 Summary(pl.UTF-8):	LibVNCServer - biblioteka do łatwego implementowania serwera VNC/RDP
 Name:		libvncserver
 Version:	0.9.15
-Release:	1
+Release:	2
 License:	GPL v2
 Group:		Libraries
 #Source0Download: https://github.com/LibVNC/libvncserver/releases
 Source0:	https://github.com/LibVNC/libvncserver/archive/LibVNCServer-%{version}.tar.gz
 # Source0-md5:	5d2ae75e866cb9b897302e70903aa93e
+# upstream commits 009008e2, dc78dee5, 5b270544, 540332be
+Patch0:		CVE-2026-32853.patch
+Patch1:		CVE-2026-32854.patch
+Patch2:		CVE-2026-44988.patch
+Patch3:		CVE-2026-50538.patch
 URL:		https://github.com/LibVNC/libvncserver/
 BuildRequires:	cmake >= 3.4
 BuildRequires:	cyrus-sasl-devel >= 2
@@ -108,6 +113,10 @@ Statyczne biblioteki LibVNCServer.
 
 %prep
 %setup -q -n libvncserver-LibVNCServer-%{version}
+%patch -P0 -p1
+%patch -P1 -p1
+%patch -P2 -p1
+%patch -P3 -p1
 
 %build
 %if %{with static_libs}
